@@ -1,0 +1,10 @@
+{
+  "name": "smoke",
+  "description": "Quick end-to-end check of the sweep runner: two noise levels, four seeds, 60 generations.",
+  "base": {},
+  "grid": { "noise": [0, 0.05] },
+  "seeds": 4,
+  "maxGenerations": 60,
+  "tailWindow": 20,
+  "timeseries": true
+}

@@ -1,0 +1,24 @@
+{
+  "name": "noise-high",
+  "description": "Noise beyond the main grid, 0.30 to 0.50 in steps of 0.02: where does the apology strategy stop winning?",
+  "base": {},
+  "grid": {
+    "noise": [
+      0.3,
+      0.32,
+      0.34,
+      0.36,
+      0.38,
+      0.4,
+      0.42,
+      0.44,
+      0.46,
+      0.48,
+      0.5
+    ]
+  },
+  "seeds": 30,
+  "maxGenerations": 300,
+  "tailWindow": 20,
+  "timeseries": false
+}

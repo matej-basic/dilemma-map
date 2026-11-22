@@ -1,0 +1,17 @@
+{
+  "name": "noise-cap",
+  "description": "Generation-cap check: maxGenerations 1000 instead of 300 at low noise.",
+  "base": {},
+  "grid": {
+    "noise": [
+      0,
+      0.005,
+      0.01,
+      0.02
+    ]
+  },
+  "seeds": 50,
+  "maxGenerations": 1000,
+  "tailWindow": 20,
+  "timeseries": false
+}
