@@ -26,7 +26,7 @@ Source: grilling session on 2026-11-22 (no brainstorm log)
 ## Still open
 - BACI licence terms for publishing derived aggregates: resolved 2026-11-22, Etalab Open Licence 2.0 allows it with attribution (see scripts/README.md).
 - Which BACI year to use: resolved 2026-11-22, release V202601 (HS17), year 2024.
-- Public name of the site and the exact subdomain: decide before deploy.
+- Subdomain: resolved 2026-11-22, dilemma.matejbasic.com. Public site name still open.
 - Strategy-share chart form: resolved 2026-11-22, stacked area as the timeline dock.
 - Historical scenarios (Cold War arms race first): need historical borders and blocs (e.g. CShapes for the USSR, Warsaw Pact membership) and a payoff framing such as military spending; decide after v2.
 
@@ -73,7 +73,7 @@ Source: grilling session on 2026-11-22 (no brainstorm log)
 ### Deploy
 - [x] Create the public GitHub repo and push (2026-11-22)
 - [x] Deploy to Vercel at dilemma-map.vercel.app (2026-11-22)
-- [ ] Point the chosen matejbasic.com subdomain at Vercel as a DNS-only record
+- [x] Point dilemma.matejbasic.com at Vercel as a DNS-only record (2026-11-22)
 - [x] Credit data sources on the site (2026-11-22)
 
 ### After v1
