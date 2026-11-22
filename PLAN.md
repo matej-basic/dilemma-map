@@ -24,54 +24,60 @@ Source: grilling session on 2026-11-22 (no brainstorm log)
 - Defaults: payoffs T=5 R=3 P=1 S=0, 50 rounds per game, imitation probability 0.5, mutation 0, noise 0, seeded random initial strategies: Axelrod's values and reproducible runs.
 
 ## Still open
-- BACI licence terms for publishing derived aggregates: check before committing the trade JSON.
-- Which BACI year to use: depends on the latest release available when the pipeline is built.
+- BACI licence terms for publishing derived aggregates: resolved 2026-11-22, Etalab Open Licence 2.0 allows it with attribution (see scripts/README.md).
+- Which BACI year to use: resolved 2026-11-22, release V202601 (HS17), year 2024.
 - Public name of the site and the exact subdomain: decide before deploy.
-- Strategy-share chart form (stacked area or lines): decide when building the sandbox.
+- Strategy-share chart form: resolved 2026-11-22, stacked area as the timeline dock.
+- Historical scenarios (Cold War arms race first): need historical borders and blocs (e.g. CShapes for the USSR, Warsaw Pact membership) and a payoff framing such as military spending; decide after v2.
 
 ## Tasks
 
 ### Engine (headless)
-- [ ] Scaffold Vite + TypeScript + Svelte project with Vitest
-- [ ] Define core types: Country, Move, Strategy, Message, Graph, Weights, Config
-- [ ] Implement a seeded random number generator used by the whole engine
-- [ ] Implement an iterated game between two strategies with noise and the optional message phase
-- [ ] Implement the starting strategies
-  - [ ] Always C, Always D, Random
-  - [ ] Tit-for-Tat, Generous TFT, Tit-for-Two-Tats
-  - [ ] Grudger, Pavlov
-  - [ ] TFT that apologises after its own noisy defection, using speak/hear
-- [ ] Implement weight functions: equal, trade share, GDP ratio, all normalised per country
-- [ ] Implement a generation: play every edge, weighted scores, imitation, mutation
-- [ ] Write tests: TFT vs Always D, noise breaking TFT vs TFT, Generous TFT recovering, normalisation, reproducibility from a seed
-- [ ] Add a Node script that runs generations on a toy graph and prints strategy shares
+- [x] Scaffold Vite + TypeScript + Svelte project with Vitest (2026-11-22)
+- [x] Define core types: Country, Move, Strategy, Message, Graph, Weights, Config (2026-11-22)
+- [x] Implement a seeded random number generator used by the whole engine (2026-11-22)
+- [x] Implement an iterated game between two strategies with noise and the optional message phase (2026-11-22)
+- [x] Implement the starting strategies (2026-11-22)
+  - [x] Always C, Always D, Random (2026-11-22)
+  - [x] Tit-for-Tat, Generous TFT, Tit-for-Two-Tats (2026-11-22)
+  - [x] Grudger, Pavlov (2026-11-22)
+  - [x] TFT that apologises after its own noisy defection, using speak/hear (2026-11-22)
+- [x] Implement weight functions: equal, trade share, GDP ratio, all normalised per country (2026-11-22)
+- [x] Implement a generation: play every edge, weighted scores, imitation, mutation (2026-11-22)
+- [x] Write tests: TFT vs Always D, noise breaking TFT vs TFT, Generous TFT recovering, normalisation, reproducibility from a seed (2026-11-22)
+- [x] Add a Node script that runs generations on a toy graph and prints strategy shares (2026-11-22)
 
 ### Data pipeline
-- [ ] Check the BACI licence for redistributing country-pair aggregates
-- [ ] Write a script aggregating BACI to country-pair trade totals for one year
-- [ ] Write a script fetching World Bank GDP for the same year
-- [ ] Write a script producing country shapes and land-border pairs from Natural Earth
-- [ ] Write blocs.json by hand for the seven blocs
-- [ ] Reconcile country codes across all sources and list dropped countries
-- [ ] Emit countries.json, trade.json, borders.json, blocs.json to public/data/
+- [x] Check the BACI licence for redistributing country-pair aggregates (2026-11-22)
+- [x] Write a script aggregating BACI to country-pair trade totals for one year (2026-11-22)
+- [x] Write a script fetching World Bank GDP for the same year (2026-11-22)
+- [x] Write a script producing country shapes and land-border pairs from Natural Earth (2026-11-22)
+- [x] Write blocs.json by hand for the seven blocs (2026-11-22)
+- [x] Reconcile country codes across all sources and list dropped countries (2026-11-22)
+- [x] Emit countries.json, trade.json, borders.json, blocs.json to public/data/ (2026-11-22)
 
 ### Sandbox UI
-- [ ] Run the engine in a Web Worker with a message protocol for config, step and results
-- [ ] Draw the world map with d3-geo, countries coloured by strategy
-- [ ] Draw trade-partner arcs on a canvas overlay
-- [ ] Add controls: strategy per country and per bloc, graph, weight, k, noise, imitation, mutation, seed
-- [ ] Add play, pause, step and reset
-- [ ] Add the strategy-share chart over generations and per-bloc aggregates
-- [ ] Add country hover and click details: partners, weights, score, strategy
-- [ ] Serialise the configuration as a JSON preset and encode it in the URL
+- [x] Run the engine in a Web Worker with a message protocol for config, step and results (2026-11-22)
+- [x] Draw the world map with d3-geo, countries coloured by strategy (2026-11-22)
+- [x] Draw trade-partner arcs on a canvas overlay (2026-11-22)
+- [x] Add controls: strategy per country and per bloc, graph, weight, k, noise, imitation, mutation, seed (2026-11-22)
+- [x] Add play, pause, step and reset (2026-11-22)
+- [x] Add the strategy-share chart over generations and per-bloc aggregates (2026-11-22)
+- [x] Add country hover and click details: partners, weights, score, strategy (2026-11-22)
+- [x] Serialise the configuration as a JSON preset and encode it in the URL (2026-11-22)
+- [x] Add map zoom and pan (2026-11-22)
+- [x] Add a paint tool to set any country's strategy from the start or mid-run (2026-11-22)
+- [x] Apply the situation-room visual design (2026-11-22)
+- [x] Apply the timeline dock layout with generation replay (2026-11-22)
 
 ### Deploy
 - [ ] Create the public GitHub repo and push
 - [ ] Deploy to Vercel and point the chosen matejbasic.com subdomain at it as a DNS-only record
-- [ ] Credit data sources on the site
+- [x] Credit data sources on the site (2026-11-22)
 
 ### After v1
 - [ ] Add tournament mode
 - [ ] Write guided story chapters as presets plus text
 - [ ] Design further communicating strategies
 - [ ] Design bloc mechanics on top of communication
+- [ ] Design historical scenario chapters, starting with the Cold War nuclear arms race
