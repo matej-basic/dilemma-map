@@ -45,13 +45,19 @@ function loadReal(dir: string): WorldData | null {
   return toWorldData({ countries, trade, borders, blocs } as RawWorld)
 }
 
+/** Same rule as the UI seed box: digits become a number, anything else stays a string. */
+function parseSeed(t: string | undefined): string | number | undefined {
+  if (t === undefined) return undefined
+  return /^-?\d+$/.test(t) && t.length < 15 ? Number(t) : t
+}
+
 const dataDir = arg('data')
 const real = dataDir ? loadReal(dataDir) : null
 const data = real ?? toyWorld()
 const gens = Number(arg('gens') ?? 30)
 const config: Config = {
   ...DEFAULT_CONFIG,
-  seed: arg('seed') ?? DEFAULT_CONFIG.seed,
+  seed: parseSeed(arg('seed')) ?? DEFAULT_CONFIG.seed,
   noise: Number(arg('noise') ?? DEFAULT_CONFIG.noise),
   graph: (arg('graph') ?? DEFAULT_CONFIG.graph) as GraphKind,
   weight: (arg('weight') ?? DEFAULT_CONFIG.weight) as WeightKind,

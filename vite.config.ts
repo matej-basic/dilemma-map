@@ -5,6 +5,6 @@ export default defineConfig({
   plugins: [svelte()],
   test: {
     environment: 'node',
-    include: ['src/**/*.test.ts', 'strategies/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'strategies/**/*.test.ts', 'scripts/**/*.test.ts'],
   },
 })
