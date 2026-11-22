@@ -71,8 +71,9 @@ Source: grilling session on 2026-11-22 (no brainstorm log)
 - [x] Apply the timeline dock layout with generation replay (2026-11-22)
 
 ### Deploy
-- [ ] Create the public GitHub repo and push
-- [ ] Deploy to Vercel and point the chosen matejbasic.com subdomain at it as a DNS-only record
+- [x] Create the public GitHub repo and push (2026-11-22)
+- [x] Deploy to Vercel at dilemma-map.vercel.app (2026-11-22)
+- [ ] Point the chosen matejbasic.com subdomain at Vercel as a DNS-only record
 - [x] Credit data sources on the site (2026-11-22)
 
 ### After v1
