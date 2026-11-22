@@ -1,0 +1,7 @@
+/data/
+/.venv/
+/node_modules/
+/dist/
+/.claude/
+/.impeccable/
+__pycache__/
