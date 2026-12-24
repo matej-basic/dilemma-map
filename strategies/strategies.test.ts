@@ -45,7 +45,31 @@ const meanCoop = (a: string, b: string, noise: number, seeds = 20) => {
   return sum / seeds
 }
 
+describe('symmetric prisoner’s dilemma', () => {
+  it('orders the default rewards and favours cooperation over alternating exploitation', () => {
+    expect(P.T).toBeGreaterThan(P.R)
+    expect(P.R).toBeGreaterThan(P.P)
+    expect(P.P).toBeGreaterThan(P.S)
+    expect(2 * P.R).toBeGreaterThan(P.T + P.S)
+  })
+
+  it('pays both players from the same matrix in every outcome', () => {
+    for (const [a, b, left, right] of [
+      ['always-c', 'always-c', P.R, P.R],
+      ['always-c', 'always-d', P.S, P.T],
+      ['always-d', 'always-c', P.T, P.S],
+      ['always-d', 'always-d', P.P, P.P],
+    ] as const) {
+      const result = match(a, b, { rounds: 1 })
+      expect([result.scoreA, result.scoreB]).toEqual([left, right])
+    }
+  })
+})
+
 describe('registry', () => {
+  it('uses unique ids', () => {
+    expect(new Set(STRATEGIES.map((s) => s.id)).size).toBe(STRATEGIES.length)
+  })
   it('has ids matching the default config', () => {
     expect(STRATEGIES.map((s) => s.id).sort()).toEqual([...DEFAULT_CONFIG.strategies].sort())
     for (const s of STRATEGIES) {
